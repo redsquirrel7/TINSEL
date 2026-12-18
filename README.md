@@ -19,9 +19,9 @@ that reference library. See **Credits & protocol** below.
 
 > ### ⚠️ Only cast to curtains you own or are authorized to control
 > These are commercial curtains; "any IOTBT in range" can include a neighbour's
-> unit. The default build will push to any curtain it sees — that is what you
-> asked for, but it is on you to aim it at your own displays. To hard-limit
-> TINSEL to your own units, set `USE_ALLOWLIST 1` and list their MACs in
+> unit. The default build will push to any curtain it sees, but it is on
+>  you to aim it at your own displays.
+> To hard-limit TINSEL to your own units, set `USE_ALLOWLIST 1` and list their MACs in
 > `include/config.h`. Pushing replaces whatever the curtain is currently
 > showing; the owner can restore their stored animation by power-cycling it or
 > re-selecting it in the Surplife app.
