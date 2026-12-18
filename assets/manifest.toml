@@ -1,0 +1,47 @@
+# TINSEL content manifest. Edit this, drop image/gif files in this folder, then
+# run:  python tools/bake_assets.py   and reflash.
+#
+# Text slots are built on the device and stay editable from the web UI; the
+# values here are the power-on defaults. Image/GIF slots are baked into flash.
+
+# ---- text slots ----
+[[text]]
+name = "Merry"
+text = "MERRY XMAS"
+color = "green"      # red/green are hardware-verified; others are approximate
+animation = "left"   # fixed | twinkle | left | right | up | down  (scroll = left)
+speed = 55
+brightness = 80
+
+[[text]]
+name = "Greeting"
+text = "HACK THE PLANET"
+color = "red"
+animation = "left"
+speed = 55
+brightness = 80
+
+[[text]]
+name = "HoHoHo"
+text = "HO HO HO"
+color = "#ff2a00"
+animation = "twinkle"
+speed = 40
+brightness = 70
+
+# ---- image / gif slots ----
+[[image]]
+name = "Hello"
+file = "hello.png"
+resample = "box"     # nearest | box | lanczos
+max_frames = 1
+speed = 60
+brightness = 35
+
+[[image]]
+name = "Scroller"
+file = "scrolling.gif"
+resample = "box"
+max_frames = 40
+speed = 75
+brightness = 30
