@@ -47,7 +47,7 @@ that reference library. See **Credits & protocol** below.
 
 | Part | Notes |
 | --- | --- |
-| ESP32-WROOM-32 dev board | Any generic one (`esp32dev`). |
+| ESP32-WROOM-32 dev board | Any generic one (`esp32dev`). For more range, use a **WROOM-32U** board with an external antenna — same firmware, see below. |
 | Push button | To `GPIO0` (the onboard BOOT button works) + GND. |
 | SSD1306 128×64 I²C OLED | SDA `GPIO21`, SCL `GPIO22`, addr `0x3C`. Optional. |
 | LiPo + charger (optional) | To make it truly handheld. |
@@ -70,6 +70,21 @@ pio run -t upload
 # 3. Watch it boot
 pio device monitor
 ```
+
+### WROOM-32U / external-antenna boards
+
+The `-32U` variant (U.FL connector for an external antenna) is electrically
+identical to the plain WROOM-32 — same chip, same pinout, same `esp32dev`
+target — so it runs the **same firmware with no code changes**. Just screw the
+antenna onto the U.FL connector *before* powering it up, so the radio never
+transmits into an open connector.
+
+Some `-32U` boards ship with a USB-serial chip that can't hold the default
+`921600` upload baud and fail at the `Changing baud rate to 921600` step with
+`Unable to verify flash chip connection (No serial data received.)`. This is a
+flashing-transport issue, not a firmware one — the build and the chip are fine.
+`platformio.ini` therefore pins `upload_speed = 460800`; drop it to `115200` if
+a board still fails. (A marginal/charge-only USB cable causes the same error.)
 
 ## Content
 
